@@ -12,6 +12,10 @@ def index(request):
 
 @login_required
 def search_contacts(request):
+    # Simulate latency for spinner and opacity effect in contacts.html
+    import time
+    time.sleep(2)
+    
     query = request.GET.get('search', '')
 
     # filter contacts by name or email
