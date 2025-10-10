@@ -4,43 +4,9 @@
 
 <div>
     <h1 class="text-4xl text-success mb-4">Contact Manager</h1>
-    <form method="post">
-        {% csrf_token %}
-        
-        <div class="form-control w-full">
-            <label class="label">
-                <span class="label-text">Name</span>
-            </label>
-            
-            {{ form.name }}
 
-            {% if form.name.errros %}
-                <label class="label text-error">
-                    {{ form.name.errors }}
-                </label>
-            {% endif %}
-
-        </div>
-
-        <div class="form-control w-full">
-            <label class="label">
-                <span class="label-text">Email</span>
-            </label>
-            
-            {{ form.email }}
-
-            {% if form.email.errros %}
-                <label class="label text-error">
-                    {{ form.email.errors }}
-                </label>
-            {% endif %}
-
-        </div>
-
-        <div class="mt-4">
-            <button type="submit" class="btn btn-primary">Add Contact</button>
-        </div>
-    </form>
+    <button class="btn btn-primary mb-2 mr-2" onclick="contact_modal.showModal()">Add New Contact</button>
+    {% include "contacts/partials/add-contact-modal.html" %}
 
     <label class="input mb-2">
         <svg class="h-[1em] opacity-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
