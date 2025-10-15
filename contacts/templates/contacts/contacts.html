@@ -38,4 +38,26 @@
     {% include "contacts/partials/contact-list.html" %}
 </div>
 
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        document.addEventListener('fail', () =>  {
+            document.getElementById('contact_modal').showModal();
+        });
+
+        document.addEventListener('success', () => {
+            const errorMessages = document.querySelectorAll('.text-error');
+            if (errorMessages.length > 0) {
+                errorMessages.forEach(m => m.remove());
+
+                inputs = document.querySelectorAll('#contact_modal form input.input');
+                inputs.forEach(i => {
+                    const attributes = ['value', 'aria-invalid', 'aria-describedby']
+                    attributes.forEach(attr => i.removeAttribute(attr));
+                });
+            }
+        });
+    });
+</script>
+
 {% endblock content %}
