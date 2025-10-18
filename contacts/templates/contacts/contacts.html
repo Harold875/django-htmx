@@ -47,6 +47,8 @@
 
         document.addEventListener('success', () => {
             const errorMessages = document.querySelectorAll('.text-error');
+            const firstContactDiv = document.querySelector('.no-contact-row');
+
             if (errorMessages.length > 0) {
                 errorMessages.forEach(m => m.remove());
 
@@ -55,6 +57,10 @@
                     const attributes = ['value', 'aria-invalid', 'aria-describedby']
                     attributes.forEach(attr => i.removeAttribute(attr));
                 });
+            }
+
+            if (firstContactDiv) {
+                firstContactDiv.remove();
             }
         });
     });
